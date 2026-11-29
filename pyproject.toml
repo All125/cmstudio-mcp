@@ -1,0 +1,27 @@
+[project]
+name = "cmstudio-mcp"
+version = "0.1.0"
+description = "MCP server for CMStudio and Dais-CMX16+ laboratory automation"
+readme = "README.md"
+authors = [
+    { name = "All125" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "mcp>=1.9,<2",
+    "pillow>=13.0.0",
+    "pyserial>=3.5",
+    "pywinauto>=0.6.9",
+]
+
+[project.scripts]
+cmstudio-mcp = "cmstudio_mcp.server:main"
+
+[build-system]
+requires = ["uv_build>=0.11.14,<0.12.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
