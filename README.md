@@ -13,7 +13,8 @@
 ## 安装与运行
 
 ```powershell
-cd "<项目路径>\cmstudio-mcp"
+git clone https://github.com/All125/cmstudio-mcp.git
+cd cmstudio-mcp
 uv sync
 uv run cmstudio-mcp
 ```
@@ -198,4 +199,4 @@ uv run python scripts/e2e_mcp_stdio.py --require-hardware
 - 当前单元测试验收结果为 **41 passed**；普通 E2E 中真实单步仍为 `hardware_required`，只有连接 CP210x 后运行严格模式并观察到寄存器变化，才能记为 `verified`。
 - 单元测试只使用临时目录或项目内副本。GUI 验收脚本使用 `artifacts/cmstudio-sandbox`，准备阶段从原目录复制 INI 到沙箱，只在沙箱副本中恢复原配置并清空 `ISFile`，保留原始 `Line=在线`，不改写原文件；脚本会比较原 `CMStudio.ini`、`MXJ1.ASM`、`MXJ1.IS` 的 SHA-256 并断言未变化。不要将原 `D:\CMStudio` 实验文件作为写测试目标。
 
-Phase 1 的机器可读报告位于 `reports/phase1-probe.json`，结论位于 `reports/phase1-findings.md`。
+运行 `scripts/probe_ui.py` 后，界面探测报告会生成在 `reports/phase1-probe.json`。

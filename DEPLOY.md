@@ -1,15 +1,15 @@
 # `cmstudio-mcp` 便携部署指南
 
-本压缩包可在任意 Windows 10/11 电脑上部署 `cmstudio-mcp`，配合本地 **CMStudio** 与 **Dais-CMX16+** 实验箱完成自动化实验。
+本项目可在任意 Windows 10/11 电脑上部署 `cmstudio-mcp`，配合本地 **CMStudio** 与 **Dais-CMX16+** 实验箱完成自动化实验。
 
 ---
 
 ## 0. 给 AI Agent 的一键部署提示词
 
-解压到任意目录后，直接复制下面这段话发给目标电脑上的 AI Agent（Antigravity / Claude Code / Cursor / Codex / Qoder 等）即可自动完成安装、配置和验收：
+克隆仓库或解压压缩包到任意目录后，直接复制下面这段话发给目标电脑上的 AI Agent（Antigravity / Claude Code / Cursor / Codex / Qoder 等）即可自动完成安装、配置和验收：
 
 ```markdown
-请阅读 `<解压路径>\cmstudio-mcp\DEPLOY.md` 和 `README.md`，帮我在这台电脑上部署 `cmstudio-mcp`：检查/安装 `uv`，执行 `uv sync` 和 `uv run pytest -q`（41 passed），自动查找本机 `CMStudio.exe` 路径并写入 MCP 客户端的 `mcpServers` 配置（注意与 CMStudio 同为普通用户权限），然后根据本机是否连接 CP210x 实验箱运行 `scripts/e2e_mcp_stdio.py --require-hardware` 或 `scripts/smoke_ui.py` 完成验收，最后提醒我重启客户端使 MCP 生效。
+请阅读 `<项目路径>\cmstudio-mcp\DEPLOY.md` 和 `README.md`，帮我在这台电脑上部署 `cmstudio-mcp`：检查/安装 `uv`，执行 `uv sync` 和 `uv run pytest -q`（41 passed），自动查找本机 `CMStudio.exe` 路径并写入 MCP 客户端的 `mcpServers` 配置（注意与 CMStudio 同为普通用户权限），然后根据本机是否连接 CP210x 实验箱运行 `scripts/e2e_mcp_stdio.py --require-hardware` 或 `scripts/smoke_ui.py` 完成验收，最后提醒我重启客户端使 MCP 生效。
 ```
 
 ---
@@ -27,12 +27,13 @@
 
 ---
 
-## 2. 一键初始化与离线自检
+## 2. 获取项目与离线自检
 
-将压缩包解压到任意英文/常规路径（例如 `C:\tools\cmstudio-mcp`），在解压目录执行：
+克隆仓库（或将压缩包解压到任意英文/常规路径，例如 `C:\tools\cmstudio-mcp`），在项目目录执行：
 
 ```powershell
-cd "<解压路径>\cmstudio-mcp"
+git clone https://github.com/All125/cmstudio-mcp.git
+cd cmstudio-mcp
 uv sync
 uv run pytest -q
 ```
@@ -53,7 +54,7 @@ uv run pytest -q
       "command": "uv",
       "args": [
         "--directory",
-        "<解压路径>\\cmstudio-mcp",
+        "<项目路径>\\cmstudio-mcp",
         "run",
         "cmstudio-mcp"
       ]
@@ -62,7 +63,7 @@ uv run pytest -q
 }
 ```
 
-### CMStudio 安装在其他路径（例如 `C:\Program Files (x86)\CMStudio`）
+### CMStudio 安装在其他路径（例如 `C:\CMStudio`）
 ```json
 {
   "mcpServers": {
@@ -70,7 +71,7 @@ uv run pytest -q
       "command": "uv",
       "args": [
         "--directory",
-        "<解压路径>\\cmstudio-mcp",
+        "<项目路径>\\cmstudio-mcp",
         "run",
         "cmstudio-mcp"
       ],
